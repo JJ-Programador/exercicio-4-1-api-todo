@@ -37,3 +37,20 @@ def criar(tarefa: TarefaIn):
     _proximo_id += 1
 
     return nova
+
+
+
+@app.get("/tarefas")
+def listar():
+    return list(_tarefas.values())
+
+
+@app.get("/tarefas/{id}")
+def consultar(id: int):
+    if id not in _tarefas:
+        raise HTTPException(
+            status_code=404,
+            detail="Tarefa nao encontrada"
+        )
+
+    return _tarefas[id]
